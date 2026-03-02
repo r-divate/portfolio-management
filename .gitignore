@@ -1,0 +1,24 @@
+# Node
+node_modules
+.pnpm-store
+.next
+out
+coverage
+*.tsbuildinfo
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Supabase
+.supabase

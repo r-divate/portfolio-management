@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --wa-bg: #0d1117;
+  --wa-surface: #111827;
+  --wa-surface-2: #1f2937;
+  --wa-border: #273244;
+  --wa-text: #e5e7eb;
+  --wa-muted: #94a3b8;
+  --wa-gain: #10b981;
+  --wa-loss: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #131c2c 0%, var(--wa-bg) 45%);
+  color: var(--wa-text);
+}
+
+.wa-card {
+  border: 1px solid var(--wa-border);
+  background: linear-gradient(180deg, #151b27 0%, #101722 100%);
+  border-radius: 12px;
+}
