@@ -20,7 +20,9 @@
 - [x] News endpoint (NewsAPI adapter)
 - [x] Recommendation endpoint scaffold
 - [x] Agent chat endpoint with deterministic tool routing
-- [ ] Full Supabase persistence integration + transaction rollups
+- [x] Groq `openai/gpt-oss-120b` reasoner via PydanticAI with tool-context guardrails + deterministic fallback
+- [x] Supabase-backed holdings persistence integration (with in-memory fallback)
+- [ ] Transaction rollups and portfolio performance materialization
 
 ## 3. Frontend App (Next.js)
 - [x] App shell with left nav / center content / right AI panel
@@ -28,8 +30,8 @@
 - [x] Custom auth pages (login/signup)
 - [x] Portfolio table scaffold + ticker context sync to AI panel
 - [x] Decision card UI scaffold
-- [ ] Full API integration and session-protected routing
-- [ ] CSV upload flow with preview/commit wiring
+- [x] Session-protected routing + live holdings CRUD + live agent chat integration
+- [x] CSV upload flow with preview/commit wiring
 
 ## 4. Testing & Reliability
 - [x] Backend unit tests for recommendation logic and router behavior

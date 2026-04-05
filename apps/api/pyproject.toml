@@ -9,6 +9,7 @@ dependencies = [
   "pydantic>=2.11.7",
   "pydantic-settings>=2.10.1",
   "pydantic-ai>=0.7.4",
+  "judgeval>=0.0.24",
   "supabase>=2.18.1",
   "python-jose[cryptography]>=3.5.0",
   "httpx>=0.28.1",
@@ -16,7 +17,7 @@ dependencies = [
   "python-multipart>=0.0.20"
 ]
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
   "pytest>=8.4.1",
   "pytest-asyncio>=1.1.0"

@@ -5,10 +5,10 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
 from app.core.auth import AuthUser, get_current_user
 from app.schemas.portfolio import HoldingIn, HoldingOut
-from app.services.repository import InMemoryHoldingRepository
+from app.services.repository import get_holding_repository
 
 router = APIRouter(prefix="/portfolio", tags=["portfolio"])
-repo = InMemoryHoldingRepository()
+repo = get_holding_repository()
 
 
 @router.get("/holdings", response_model=list[HoldingOut])
@@ -18,7 +18,26 @@ def list_holdings(user: AuthUser = Depends(get_current_user)) -> list[HoldingOut
 
 @router.post("/holdings", response_model=HoldingOut)
 def create_holding(payload: HoldingIn, user: AuthUser = Depends(get_current_user)) -> HoldingOut:
-    return repo.create(user.user_id, payload)
+    try:
+        return repo.create(user.user_id, payload)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@router.put("/holdings/{holding_id}", response_model=HoldingOut)
+def update_holding(
+    holding_id: str,
+    payload: HoldingIn,
+    user: AuthUser = Depends(get_current_user),
+) -> HoldingOut:
+    try:
+        updated = repo.update(user.user_id, holding_id, payload)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Holding not found")
+    return updated
 
 
 @router.delete("/holdings/{holding_id}")

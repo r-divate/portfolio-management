@@ -16,6 +16,13 @@ export function DecisionCard({ card }: Props) {
           <li key={item}>{item}</li>
         ))}
       </ul>
+      {card.optionsIdeas.length > 0 ? (
+        <ul className="mt-3 space-y-2 text-sm text-slate-300 list-disc pl-4">
+          {card.optionsIdeas.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }
