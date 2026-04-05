@@ -1,10 +1,11 @@
 # WealthAI
 
-Monorepo for WealthAI (Next.js frontend + FastAPI agent backend + shared contracts).
+WealthAI runs as a single Vercel project with a root Next.js app and a root Python function entrypoint that forwards to the FastAPI backend in `apps/api`.
 
 ## Structure
 
-- `apps/web`: Next.js 15 dashboard and auth UI
+- `app`, `components`, `lib`: Next.js 15 frontend
+- `api/index.py`: Vercel Python entrypoint for the FastAPI backend
 - `apps/api`: FastAPI services, agent orchestration, data APIs
 - `packages/shared`: shared TypeScript contracts
 - `infra/supabase`: SQL migrations and RLS policies
@@ -31,7 +32,7 @@ uv pip install -e .[dev]
 
 ```bash
 # terminal 1
-pnpm dev:web
+pnpm dev
 
 # terminal 2
 source apps/api/.venv/bin/activate
@@ -45,6 +46,14 @@ pnpm lint
 pnpm typecheck
 pnpm test
 ```
+
+## Vercel
+
+This repo is structured for a single Vercel project:
+- Next.js is served from the repo root.
+- Python API requests are served by `api/index.py`, which imports the existing FastAPI app from `apps/api`.
+- In production, leave `NEXT_PUBLIC_API_URL` unset so the frontend calls same-origin `/api/v1/...`.
+- In local development, `NEXT_PUBLIC_API_URL` can stay `http://localhost:8000` while Next and FastAPI run separately.
 
 ## Auth Verification
 

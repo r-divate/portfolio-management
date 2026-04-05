@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 function loadRootEnvFallback() {
-  const rootEnvPath = path.resolve(__dirname, "../../.env");
+  const rootEnvPath = path.resolve(__dirname, ".env");
   if (!fs.existsSync(rootEnvPath)) return;
 
   const content = fs.readFileSync(rootEnvPath, "utf8");
@@ -23,7 +23,8 @@ function loadRootEnvFallback() {
 loadRootEnvFallback();
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true
+  reactStrictMode: true,
+  outputFileTracingRoot: __dirname
 };
 
 export default nextConfig;

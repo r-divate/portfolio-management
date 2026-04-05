@@ -9,7 +9,12 @@ import type {
 } from "@/lib/types";
 
 function getApiBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  const configured = process.env.NEXT_PUBLIC_API_URL;
+  if (configured) {
+    return configured;
+  }
+
+  return process.env.NODE_ENV === "development" ? "http://localhost:8000" : "";
 }
 
 type ApiHolding = {
